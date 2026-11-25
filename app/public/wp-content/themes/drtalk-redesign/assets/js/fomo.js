@@ -4,7 +4,7 @@ if (fomoRoot) {
   const amount = fomoRoot.querySelector('[data-fomo-amount]');
   const time = fomoRoot.querySelector('[data-fomo-time]');
   const baseline = Number.parseFloat(fomoRoot.dataset.fomoBaseline);
-  const hourlyRate = Number.parseFloat(fomoRoot.dataset.fomoHourlyRate);
+  const dailyRate = Number.parseFloat(fomoRoot.dataset.fomoDailyRate);
   const startedAt = performance.now();
 
   const formatAmount = (value) =>
@@ -15,7 +15,7 @@ if (fomoRoot) {
 
   const update = (now) => {
     const elapsedSeconds = Math.floor((now - startedAt) / 1000);
-    const lostRevenue = baseline + (hourlyRate / 3600) * elapsedSeconds;
+    const lostRevenue = baseline + (dailyRate / 86400) * elapsedSeconds;
     const minutes = Math.floor(elapsedSeconds / 60)
       .toString()
       .padStart(2, '0');

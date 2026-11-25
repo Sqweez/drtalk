@@ -483,7 +483,7 @@
     const amount = fomoRoot.querySelector("[data-fomo-amount]");
     const time = fomoRoot.querySelector("[data-fomo-time]");
     const baseline = Number.parseFloat(fomoRoot.dataset.fomoBaseline);
-    const hourlyRate = Number.parseFloat(fomoRoot.dataset.fomoHourlyRate);
+    const dailyRate = Number.parseFloat(fomoRoot.dataset.fomoDailyRate);
     const startedAt = performance.now();
     const formatAmount = (value) => new Intl.NumberFormat("en-US", {
       minimumFractionDigits: 2,
@@ -491,7 +491,7 @@
     }).format(value);
     const update2 = (now2) => {
       const elapsedSeconds = Math.floor((now2 - startedAt) / 1e3);
-      const lostRevenue = baseline + hourlyRate / 3600 * elapsedSeconds;
+      const lostRevenue = baseline + dailyRate / 86400 * elapsedSeconds;
       const minutes = Math.floor(elapsedSeconds / 60).toString().padStart(2, "0");
       const seconds = (elapsedSeconds % 60).toString().padStart(2, "0");
       amount.textContent = `$${formatAmount(lostRevenue)}`;

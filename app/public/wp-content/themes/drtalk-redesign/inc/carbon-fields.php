@@ -498,7 +498,7 @@ function drtalk_redesign_register_front_page_fields()
 						->set_width(50),
 					Field::make('textarea', 'description', __('Description (HTML allowed)', 'drtalk-redesign'))
 						->set_default_value(
-							"The average specialist practice loses $4,640 every hour to missed and unconverted referrals.<br>Here's what's slipped by since you landed on this page:"
+							"The average specialist practice loses $4,640 every day to missed and unconverted referrals.<br>Here's what's slipped by since you landed on this page:"
 						)
 						->set_rows(2)
 						->set_width(50),
@@ -507,7 +507,7 @@ function drtalk_redesign_register_front_page_fields()
 						->set_default_value('0')
 						->set_attribute('type', 'number')
 						->set_width(33),
-					Field::make('text', 'hourly_rate', __('Hourly Loss Rate ($)', 'drtalk-redesign'))
+					Field::make('text', 'daily_rate', __('Daily Loss Rate ($)', 'drtalk-redesign'))
 						->set_default_value('4640')
 						->set_attribute('type', 'number')
 						->set_width(33),
@@ -2852,9 +2852,9 @@ function drtalk_redesign_get_default_home_blocks()
 			'is_active' => true,
 			'title' => 'What you lose without<br>a smart referral process.',
 			'description' =>
-				"The average specialist practice loses $4,640 every hour to missed and unconverted referrals.<br>Here's what's slipped by since you landed on this page:",
+				"The average specialist practice loses $4,640 every day to missed and unconverted referrals.<br>Here's what's slipped by since you landed on this page:",
 			'baseline' => '0',
-			'hourly_rate' => '4640',
+			'daily_rate' => '4640',
 			'disclaimer' =>
 				'Based on 80 referrals/mo, 58% leakage, $3,000 avg case value —<br>industry averages for specialty dental practices.'
 		],

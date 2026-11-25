@@ -14,7 +14,7 @@ if ($block === false) {
 $title = isset($block['title']) ? $block['title'] : '';
 $description = isset($block['description']) ? $block['description'] : '';
 $baseline = isset($block['baseline']) && is_numeric($block['baseline']) ? (float) $block['baseline'] : 0;
-$hourly_rate = isset($block['hourly_rate']) && is_numeric($block['hourly_rate']) ? (float) $block['hourly_rate'] : 4640;
+$daily_rate = isset($block['daily_rate']) && is_numeric($block['daily_rate']) ? (float) $block['daily_rate'] : 4640;
 $disclaimer = isset($block['disclaimer']) ? $block['disclaimer'] : '';
 
 if (empty($title) && empty($description)) {
@@ -27,7 +27,7 @@ $fomo_noise_style = esc_attr("--fomo-noise-image: url('{$noise_dark_url}');");
 
 <section class="fomo-section" data-home-order="11" data-fomo data-fomo-baseline="<?php echo esc_attr(
 	$baseline
-); ?>" data-fomo-hourly-rate="<?php echo esc_attr($hourly_rate); ?>" aria-labelledby="fomo-title">
+); ?>" data-fomo-daily-rate="<?php echo esc_attr($daily_rate); ?>" aria-labelledby="fomo-title">
 	<div class="fomo-noise" style="<?php echo $fomo_noise_style; ?>" aria-hidden="true"></div>
 	<div class="fomo-content">
 		<div class="fomo-copy">
